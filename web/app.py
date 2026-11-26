@@ -6,6 +6,7 @@ from pathlib import Path
 import tensorflow as tf
 import json
 from flask import jsonify
+from huggingface_hub import hf_hub_download
 
 app = Flask(__name__)
 
@@ -13,11 +14,18 @@ app = Flask(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Construire le chemin vers le modèle
-MODEL_PATH = BASE_DIR / "models" / "resnet50_best.keras"
-CLASS_NAMES_PATH = BASE_DIR / "models" / "class_names.json"
-model = tf.keras.models.load_model(MODEL_PATH)
-print("Modèle chargé avec succès depuis :")
+MODEL_PATH = hf_hub_download(
+    repo_id="MayesAgl23/resnet50-caltech256",
+    filename="resnet50_best.keras"
+)
 
+model = tf.keras.models.load_model(MODEL_PATH)
+print("Modèle chargé avec succès")
+
+CLASS_NAMES_PATH = hf_hub_download(
+    repo_id="MayesAgl23/resnet50-caltech256",
+    filename="class_names.json"
+)
 with open(CLASS_NAMES_PATH, "r", encoding="utf-8") as f:
     class_names = json.load(f)
 

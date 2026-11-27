@@ -56,9 +56,11 @@ object-recognition-neural-network/
 
 The image classification model is based on **ResNet50**, a deep convolutional neural network using residual connections.
 
+The model leverages **transfer learning with weights pre-trained on ImageNet**, allowing it to benefit from previously learned visual features and adapt them to the Caltech-256 classification task.
+
 The architecture includes:
 
-- ResNet50 backbone for feature extraction.
+- ResNet50 backbone initialized with pre-trained ImageNet weights for feature extraction.
 - Global Average Pooling layer.
 - Dense layer with 256 neurons and ReLU activation.
 - L2 regularization.
@@ -68,6 +70,26 @@ The architecture includes:
 The model accepts RGB images of size **224 × 224 pixels**.
 
 Input preprocessing is handled inside the saved architecture using the ResNet50-specific `preprocess_input` function.
+
+## Model Development & Experiments
+
+During the development of this project, several approaches were explored to improve image classification performance on the Caltech-256 dataset.
+
+**1. Custom CNN — Training from Scratch**
+
+Initially, a custom Convolutional Neural Network (CNN) was designed and trained from scratch. However, the model struggled to learn sufficiently representative features and achieve satisfactory generalization performance.
+
+**2. ResNet50 — Without Pre-trained Weights**
+
+A ResNet50 architecture was then implemented with randomly initialized weights. Despite its deeper architecture and residual connections, the model did not achieve the expected classification performance when trained from scratch.
+
+**3. ResNet50 — Transfer Learning with ImageNet Weights**
+
+Finally, a ResNet50 model initialized with pre-trained ImageNet weights was adopted.
+
+This approach allowed the model to leverage previously learned visual features, providing a stronger starting point for learning the 256 object categories.
+
+**The final approach was selected based on the limitations observed during the previous experiments**, highlighting the benefits of transfer learning for this classification task.
 
 ## Dataset
 
@@ -100,11 +122,9 @@ The prediction workflow consists of:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/object-recognition-neural-network.git
+git clone https://github.com/Agouillal-Mayes/object-recognition-neural-network.git
 cd object-recognition-neural-network
 ```
-
-Replace `YOUR_USERNAME` with the actual GitHub username.
 
 ### 2. Create a virtual environment
 
@@ -157,7 +177,8 @@ The model is automatically loaded by the Flask application.
 
 ## Future Improvements
 
-- Improve prediction accuracy and evaluate model generalization.
+- Improve prediction accuracy and generalization to unseen images.
+- Expand the model's classification capabilities beyond the current 256 categories by incorporating additional datasets and training it to recognize a broader range of objects.
 - Enhance server-side image validation and error handling.
 - Add top-k predictions.
 - Optimize inference performance.
@@ -165,4 +186,4 @@ The model is automatically loaded by the Flask application.
 
 ## Author
 
-Developed as a machine learning and web development project using Python, TensorFlow, Keras, and Flask.
+Developed as a deep learning and web development project using Python, TensorFlow, Keras, and Flask.
